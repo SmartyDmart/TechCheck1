@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { useTechDomains } from "@/hooks/use-tech-domains";
-import { Code, CheckCircle, XCircle, TerminalSquare } from "lucide-react";
+import { Code, CheckCircle, XCircle, TerminalSquare, Network } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { TechDomain } from "@shared/schema";
