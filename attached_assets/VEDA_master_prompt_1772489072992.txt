@@ -1,0 +1,33 @@
+Build a full-stack AI-powered SaaS platform called “VEDA”.
+
+Full Form: Verified Execution with Neural Architecture
+
+The platform must contain three major sections:
+
+1)  Information Section (Tech Intelligence)
+2)  Planning Section (AI Architect + README Generator)
+3)  Coding Section (Async AI Code Generator)
+
+UI Theme: - Background: #030508 - Primary Accent: #00cfdc (soft cyan) -
+Secondary Accent: #d946ef (muted pink) - Fonts: Orbitron (headings),
+Rajdhani (body) - Minimal glow, no glitch, no heavy contrast -
+Eco-friendly calm interface - Tailwind CSS
+
+SECTION 1: INFORMATION - Tech domains and categories - Inspector panel
+with pros/cons - AI explanation & snippets - Must NOT affect generation
+logic
+
+SECTION 2: PLANNING - Conversational AI Architect - Output
+blueprint.json + README.md - Lock architecture before coding - No
+optimization suggestions - Code generation is final goal
+
+SECTION 3: CODING - Accept confirmed blueprint OR prompt OR README -
+Always finalize blueprint first - Async generation with step
+progress: 1. Blueprint Ready 2. DB Schema Generated 3. Backend Created
+4. Frontend Created 5. Storage Configured 6. Packaging Complete - Allow
+cancellation between steps - Output Git-ready monorepo project
+
+Tech Stack: - Next.js - Node.js + Express - PostgreSQL - Prisma -
+BullMQ + Redis - S3-compatible storage - JWT auth
+
+Multi-tenancy: - Shared DB - organization_id isolation
