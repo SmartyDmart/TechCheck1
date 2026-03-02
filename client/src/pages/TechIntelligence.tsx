@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTechDomains } from "@/hooks/use-tech-domains";
 import { Code, CheckCircle, XCircle, TerminalSquare, Network } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -52,8 +52,8 @@ export default function TechIntelligence() {
                         onClick={() => setSelectedDomain(item)}
                         className={cn(
                           "w-full text-left px-4 py-3 rounded-lg transition-all duration-200 flex items-center justify-between group",
-                          selectedDomain?.id === item.id 
-                            ? "bg-primary/20 text-primary border border-primary/30" 
+                          selectedDomain?.id === item.id
+                            ? "bg-primary/20 text-primary border border-primary/30"
                             : "bg-white/5 text-foreground hover:bg-white/10 border border-transparent"
                         )}
                       >
@@ -96,7 +96,7 @@ export default function TechIntelligence() {
                     <h4 className="text-lg font-display text-primary mb-3">Overview</h4>
                     <p className="text-foreground/80 leading-relaxed text-lg">{selectedDomain.description}</p>
                   </section>
-                  
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <section className="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-5">
                       <h4 className="flex items-center gap-2 text-emerald-400 font-display mb-3">
@@ -104,7 +104,7 @@ export default function TechIntelligence() {
                       </h4>
                       <p className="text-foreground/80 text-sm whitespace-pre-wrap">{selectedDomain.pros}</p>
                     </section>
-                    
+
                     <section className="bg-destructive/5 border border-destructive/20 rounded-xl p-5">
                       <h4 className="flex items-center gap-2 text-destructive font-display mb-3">
                         <XCircle size={18} /> Cons
@@ -113,11 +113,11 @@ export default function TechIntelligence() {
                     </section>
                   </div>
 
-                  {selectedDomain.snippets && Array.isArray(selectedDomain.snippets) && selectedDomain.snippets.length > 0 && (
+                  {!!selectedDomain.snippets && Array.isArray(selectedDomain.snippets) && selectedDomain.snippets.length > 0 && (
                     <section>
                       <h4 className="text-lg font-display text-primary mb-4">Implementation Snippets</h4>
                       <div className="space-y-4">
-                        {(selectedDomain.snippets as Array<{title: string, code: string, language: string}>).map((snippet, idx) => (
+                        {(selectedDomain.snippets as Array<{ title: string, code: string, language: string }>).map((snippet, idx) => (
                           <div key={idx} className="rounded-xl overflow-hidden border border-white/10">
                             <div className="bg-black/60 px-4 py-2 text-xs text-muted-foreground font-mono flex justify-between">
                               <span>{snippet.title}</span>

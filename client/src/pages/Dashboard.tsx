@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { Link } from "wouter";
 import { Plus, ChevronRight, LayoutTemplate, Box, Server, Database } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { Button } from "@/components/ui/Button";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
-import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { useProjects, useCreateProject } from "@/hooks/use-projects";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -17,7 +17,7 @@ export default function Dashboard() {
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newProjectName.trim()) return;
-    
+
     await createProject.mutateAsync({ name: newProjectName, status: "draft" });
     setIsCreateOpen(false);
     setNewProjectName("");
@@ -40,7 +40,7 @@ export default function Dashboard() {
 
       <AnimatePresence>
         {isCreateOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -51,8 +51,8 @@ export default function Dashboard() {
                 <form onSubmit={handleCreate} className="flex flex-col sm:flex-row gap-4 items-end">
                   <div className="flex-1 w-full">
                     <label className="block text-sm font-display text-muted-foreground mb-2">Project Designation</label>
-                    <Input 
-                      placeholder="e.g. Eco-friendly Dashboard" 
+                    <Input
+                      placeholder="e.g. Eco-friendly Dashboard"
                       value={newProjectName}
                       onChange={(e) => setNewProjectName(e.target.value)}
                       autoFocus
@@ -60,7 +60,7 @@ export default function Dashboard() {
                   </div>
                   <div className="flex gap-3 w-full sm:w-auto">
                     <Button type="button" variant="ghost" onClick={() => setIsCreateOpen(false)}>Cancel</Button>
-                    <Button type="submit" isLoading={createProject.isPending}>Deploy</Button>
+                    <Button type="submit" disabled={createProject.isPending}>Deploy</Button>
                   </div>
                 </form>
               </CardContent>
@@ -96,7 +96,7 @@ export default function Dashboard() {
                   <div className="flex items-center gap-1.5"><Server size={16} /> API</div>
                   <div className="flex items-center gap-1.5"><Database size={16} /> DB</div>
                 </div>
-                
+
                 <div className="flex gap-2 mt-auto">
                   <Link href={`/project/${project.id}/planning`} className="flex-1">
                     <Button variant="outline" className="w-full text-sm">Architect</Button>

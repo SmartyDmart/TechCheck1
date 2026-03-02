@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRoute, Link, useLocation } from "wouter";
 import { AppLayout } from "@/components/layout/AppLayout";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { useProject, useGeneratePlan, useUpdateProject } from "@/hooks/use-projects";
 import { Bot, Send, User, ChevronRight, Code2, Save } from "lucide-react";
 import { motion } from "framer-motion";
@@ -15,11 +15,11 @@ export default function ProjectPlanning() {
   const [, params] = useRoute("/project/:id/planning");
   const projectId = params?.id ? parseInt(params.id) : null;
   const [, setLocation] = useLocation();
-  
+
   const { data: project, isLoading: isProjectLoading } = useProject(projectId);
   const generatePlan = useGeneratePlan();
   const updateProject = useUpdateProject();
-  
+
   const [messages, setMessages] = useState<Message[]>([
     { id: "1", role: "ai", content: "Greetings. I am VEDA AI Architect. Describe your application vision, and I will generate a complete blueprint and README for you." }
   ]);
@@ -40,10 +40,10 @@ export default function ProjectPlanning() {
 
     const userText = input.trim();
     setInput("");
-    
+
     const newMsgId = Date.now().toString();
     setMessages(prev => [...prev, { id: newMsgId, role: "user", content: userText }]);
-    
+
     // Add typing indicator
     const aiTypingId = (Date.now() + 1).toString();
     setMessages(prev => [...prev, { id: aiTypingId, role: "ai", content: "Analyzing requirements and formulating blueprint...", isTyping: true }]);
@@ -51,19 +51,19 @@ export default function ProjectPlanning() {
     try {
       // Mocked AI Call for generating plan
       const result = await generatePlan.mutateAsync({ id: projectId, prompt: userText });
-      
-      setMessages(prev => prev.map(m => m.id === aiTypingId ? { 
-        id: aiTypingId, 
-        role: "ai", 
-        content: "I have formulated the architecture. The Blueprint and README have been saved to your project. You can review them or proceed to generation.", 
-        isTyping: false 
+
+      setMessages(prev => prev.map(m => m.id === aiTypingId ? {
+        id: aiTypingId,
+        role: "ai",
+        content: "I have formulated the architecture. The Blueprint and README have been saved to your project. You can review them or proceed to generation.",
+        isTyping: false
       } : m));
     } catch (err) {
-      setMessages(prev => prev.map(m => m.id === aiTypingId ? { 
-        id: aiTypingId, 
-        role: "ai", 
-        content: "Error generating plan. Please try again.", 
-        isTyping: false 
+      setMessages(prev => prev.map(m => m.id === aiTypingId ? {
+        id: aiTypingId,
+        role: "ai",
+        content: "Error generating plan. Please try again.",
+        isTyping: false
       } : m));
     }
   };
@@ -77,7 +77,7 @@ export default function ProjectPlanning() {
   if (isProjectLoading) return <AppLayout><div className="p-8 text-center text-primary animate-pulse">Loading Architecture Interface...</div></AppLayout>;
   if (!project) return <AppLayout><div className="p-8 text-center text-destructive">Project Not Found</div></AppLayout>;
 
-  const hasBlueprint = project.blueprint && project.readme;
+  const hasBlueprint = !!(project.blueprint && project.readme);
 
   return (
     <AppLayout>
@@ -89,7 +89,7 @@ export default function ProjectPlanning() {
           </h1>
           <div className="flex items-center gap-2 text-sm text-secondary">
             <div className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
-            Status: {project.status.toUpperCase().replace('_', ' ')}
+            Status: {project.status?.toUpperCase().replace('_', ' ') || 'UNKNOWN'}
           </div>
         </div>
         {hasBlueprint && (
@@ -105,16 +105,16 @@ export default function ProjectPlanning() {
         <Card className="lg:col-span-2 flex flex-col h-full border-primary/20 box-glow overflow-hidden bg-black/40">
           <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
             {messages.map((msg) => (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                key={msg.id} 
+                key={msg.id}
                 className={cn("flex gap-4 max-w-[85%]", msg.role === 'user' ? "ml-auto flex-row-reverse" : "mr-auto")}
               >
                 <div className={cn(
                   "w-10 h-10 rounded-full flex items-center justify-center shrink-0 border",
-                  msg.role === 'user' 
-                    ? "bg-secondary/20 text-secondary border-secondary/50" 
+                  msg.role === 'user'
+                    ? "bg-secondary/20 text-secondary border-secondary/50"
                     : "bg-primary/20 text-primary border-primary/50"
                 )}>
                   {msg.role === 'user' ? <User size={20} /> : <Bot size={20} />}
@@ -129,8 +129,8 @@ export default function ProjectPlanning() {
                   {msg.isTyping && (
                     <span className="inline-flex gap-1 ml-2">
                       <span className="animate-bounce">.</span>
-                      <span className="animate-bounce" style={{animationDelay: '0.2s'}}>.</span>
-                      <span className="animate-bounce" style={{animationDelay: '0.4s'}}>.</span>
+                      <span className="animate-bounce" style={{ animationDelay: '0.2s' }}>.</span>
+                      <span className="animate-bounce" style={{ animationDelay: '0.4s' }}>.</span>
                     </span>
                   )}
                 </div>
@@ -140,8 +140,8 @@ export default function ProjectPlanning() {
           </div>
           <div className="p-4 border-t border-white/10 bg-card/80 backdrop-blur-sm">
             <form onSubmit={handleSend} className="flex gap-3">
-              <Input 
-                placeholder="Describe your app (e.g. 'Build a real-time chat app with markdown support...')" 
+              <Input
+                placeholder="Describe your app (e.g. 'Build a real-time chat app with markdown support...')"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 disabled={generatePlan.isPending}
