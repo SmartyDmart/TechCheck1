@@ -5,11 +5,19 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
+// Page Imports
+import Dashboard from "./pages/Dashboard";
+import TechIntelligence from "./pages/TechIntelligence";
+import ProjectPlanning from "./pages/ProjectPlanning";
+import ProjectCoding from "./pages/ProjectCoding";
+
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
+      <Route path="/" component={Dashboard}/>
+      <Route path="/tech-intelligence" component={TechIntelligence} />
+      <Route path="/project/:id/planning" component={ProjectPlanning} />
+      <Route path="/project/:id/coding" component={ProjectCoding} />
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>
